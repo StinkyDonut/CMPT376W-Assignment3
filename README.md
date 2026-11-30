@@ -1,27 +1,23 @@
-# LogLens - find all your log problems fast
+LogLens
 
-LogLens is a really simple program that tells you what's happening in your logs. It is useful for developers, IT staff, customers, and anybody who has a computer. You don't really need to know anything about log files to get started. It finds problems in your files, so you can use it to make decisions about your system. Your data is always 100% secure.
+LogLens counts rows in a CSV log file and prints the count in your terminal. It reads the file on your computer and leaves it unchanged.
 
-## Requirements and things
+For your first run, follow the steps in docs/INSTALL.md. The project includes a sample log you can use.
 
-You need Python. Most computers already have it, and version 3.6 or later should be good enough. It works on Windows, Mac, and Linux. Other than that, there is not much to know.
+Count errors in the sample
 
-## Get started
+Open a terminal in the folder that contains loglens.py. Run this command:
 
-First, get the project files from GitHub. Then install the program using `pip install log-lens` and run it by typing `loglens`. If you can't make it work, see docs/INSTALL.md. You probably won't need those instructions.
+python loglens.py --file data/sample_logs.csv --level ERROR
 
-## Using the program
+Expected output:
 
-Run the following command after you have found the correct folder:
+Records matching ERROR: 2
 
-`loglens --input mylog.csv --severity error`
+Two rows in the sample have the level ERROR. To see what happened in each case, read the message in that row.
 
-The software scans your log, fixes mistakes, and shows you what went wrong. You will see a number once it is finished. You can also run it on real production files without worrying about any side effects.
+Use your own CSV file
 
-## Input format
+Your CSV must have three headers named timestamp, level, and message. Replace data/sample_logs.csv in the command with the path to your file. Put the path in double quotes if it contains spaces.
 
-The input should be a CSV file. Log files tend to have fields describing the time and what happened, but LogLens is flexible and will work with whatever columns your monitoring system uses. A small example is included somewhere in this repository.
-
-## Questions
-
-If something doesn't work, just contact the developers or create an issue. Make sure you describe the problem so somebody can help. This is a basic tool, so the instructions should be pretty obvious.
+Use INFO, WARN, or ERROR after --level to count rows with that level. Use uppercase letters. To count every row, leave out --level and its value.
