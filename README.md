@@ -1,23 +1,27 @@
-LogLens
+# LogLens
 
-LogLens counts rows in a CSV log file and prints the count in your terminal. It reads the file on your computer and leaves it unchanged.
+LogLens counts rows in a CSV log file. It reads the file on your computer, leaves it unchanged, and prints a count in the terminal.
 
-For your first run, follow the steps in docs/INSTALL.md. The project includes a sample log you can use.
+For your first run, [set up LogLens and check the sample](docs/INSTALL.md).
 
-Count errors in the sample
+## Count errors in the sample
 
-Open a terminal in the folder that contains loglens.py. Run this command:
+From the folder that contains `loglens.py`, run this command:
 
+```bash
 python loglens.py --file data/sample_logs.csv --level ERROR
+```
 
 Expected output:
 
+```text
 Records matching ERROR: 2
+```
 
-Two rows in the sample have the level ERROR. To see what happened in each case, read the message in that row.
+Two rows are marked `ERROR`. To see what was recorded in each case, read those rows in the [sample log](data/sample_logs.csv).
 
-Use your own CSV file
+## Use your own CSV file
 
-Your CSV must have three headers named timestamp, level, and message. Replace data/sample_logs.csv in the command with the path to your file. Put the path in double quotes if it contains spaces.
-
-Use INFO, WARN, or ERROR after --level to count rows with that level. Use uppercase letters. To count every row, leave out --level and its value.
+1. Check that the first row includes the headers `timestamp`, `level`, and `message`.
+2. In the command above, replace `data/sample_logs.csv` with the path to your file. Put the path in double quotes if it contains spaces.
+3. Choose what to count. Use `--level INFO`, `--level WARN`, or `--level ERROR` for one level. Leave out `--level` and its value to count all rows.
