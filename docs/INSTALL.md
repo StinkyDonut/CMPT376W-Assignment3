@@ -1,37 +1,40 @@
-Run LogLens for the first time
+# Run LogLens for the first time
 
-Check Python
+LogLens requires Python 3.10 or newer and uses only the Python standard library.
 
-You need Python 3.10 or newer. No extra packages are needed. Open a terminal and check your version:
+## Check Python
 
+Open a terminal and check your Python version:
+
+```bash
 python --version
+```
 
-If your computer uses python3 or py, use that name instead of python in each command. If your version is older than 3.10, update Python before continuing.
+If your computer uses `python3` or `py`, use that name in place of `python` in each command. If the version is older than 3.10, install Python 3.10 or newer before continuing.
 
-Get the project files
+## Download the files and run the sample
 
-On the GitHub repository page, select Code, then Download ZIP. Extract the ZIP. Inside the extracted files, find the folder that contains both loglens.py and the data folder. Open a terminal in that folder.
+1. On the repository page, select **Code**, then **Download ZIP**.
+2. Extract the ZIP. Find the folder that contains both `loglens.py` and the `data` folder, and open a terminal there.
+3. Run the sample command below. It counts all rows in the included log.
 
-Run the sample
-
-Count all rows in the sample log:
-
+```bash
 python loglens.py --file data/sample_logs.csv
+```
 
 Expected output:
 
+```text
 Records matching ALL: 6
+```
 
-The sample has six records. To count only errors or use your own CSV, follow the examples in README.md.
+If you see six, the sample ran as expected. Next, [count only errors or use your own CSV file](../README.md#count-errors-in-the-sample).
 
-If a command fails
+## If a command fails
 
-If Python cannot open loglens.py, check that your terminal is in the folder containing that file.
+- **Python cannot open `loglens.py`.** Check that the terminal is open in the folder containing the script.
+- **LogLens reports `File not found`.** Check the path after `--file`. For the sample, use `data/sample_logs.csv`.
+- **LogLens reports missing columns.** Check the first row of your CSV for `timestamp`, `level`, and `message`. Use these exact names.
+- **LogLens rejects a level.** Use `INFO`, `WARN`, or `ERROR` in uppercase.
 
-If LogLens says File not found, check the path after --file. The sample file is named sample_logs.csv and is inside the data folder.
-
-If LogLens reports missing columns, check the first row of your CSV. It must include timestamp, level, and message, spelled in lowercase.
-
-If LogLens rejects a level, use INFO, WARN, or ERROR in uppercase.
-
-When asking for help in a public issue, include the error message and say whether it happens with the sample. Keep private logs off the issue. If someone needs an example, share a few rows with made-up values.
+When asking for help in a public issue, give the error message and say whether it also occurs with the sample. Remove private names or paths from the message. Keep your log private and use made-up values if a few rows are needed.
